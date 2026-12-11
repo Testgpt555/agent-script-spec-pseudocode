@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation Spec Builder</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>Automation Spec Builder</h1>
+  <p class="sub">Describe an automation in plain English. Get a numbered pseudocode outline, required inputs, an edge-case checklist, and a copyable markdown spec. Runs entirely in your browser.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <label for="desc"><strong>Describe your automation</strong></label>
+    <textarea id="desc" rows="4" placeholder="when a new row appears in this sheet, rename the attached file and email it to the client"></textarea>
+    <div class="row">
+      <button id="build" type="button">Build spec</button>
+      <button id="clear" type="button" class="ghost">Clear</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section class="panel" id="output" hidden>
+    <h2>Pseudocode outline <span class="hint">(editable)</span></h2>
+    <textarea id="pseudocode" rows="8"></textarea>
+
+    <h2>Required inputs &amp; credentials</h2>
+    <ul id="inputs" class="list"></ul>
+
+    <h2>Edge-case checklist</h2>
+    <ul id="edgecases" class="list"></ul>
+
+    <h2>Markdown spec <span class="hint">(editable, copyable)</span></h2>
+    <textarea id="markdown" rows="14"></textarea>
+    <div class="row">
+      <button id="copy" type="button">Copy markdown</button>
+      <button id="download" type="button" class="ghost">Download .md</button>
+    </div>
+    <p id="copyStatus" class="status" role="status"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Keyword grammar only. No AI, no network calls.</p>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
